@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Team 06 | Live Tournament Scoreboard v3 (100% TLO Rubric Complete)
 
 Implements all **10 TLOs (1.1 through 5.2)** from the SMVITM Java Assignment Rubric:
@@ -17,3 +18,6 @@ Implements all **10 TLOs (1.1 through 5.2)** from the SMVITM Java Assignment Rub
 cd backend
 mvn test
 ```
+=======
+# Live-Cricket-Score
+>>>>>>> 499d45cb7e2bfe9619b6207edaad23e6e6fda831
