@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team 06 | Live Cricket Tournament Scoreboard — SMVITM, Bantakal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="badge">TEAM 06</div>
+      <div>
+        <h1>Live Cricket Tournament Scoreboard</h1>
+        <p class="subtitle">SMVITM, Bantakal • Full-Stack Java OOP (All 10 TLOs) + Web UI</p>
+      </div>
+    </div>
+    <div id="connection-status" class="status-pill offline">Checking Java Backend...</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="live">1. Live Match &amp; Threads</button>
+    <button class="tab-btn" data-tab="squad">2. Squad, MVP &amp; Exceptions</button>
+    <button class="tab-btn" data-tab="matrix">3. 2D Array &amp; Recursive Knockout</button>
+    <button class="tab-btn" data-tab="architecture">4. Packages &amp; TLO Mapping</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: LIVE MATCH -->
+    <section id="tab-live" class="tab-panel active">
+      <div class="scoreboard-banner">
+        <div>
+          <span class="live-dot">● LIVE</span>
+          <h2>SMVITM Strikers vs Bantakal Blasters</h2>
+          <p id="thread-status" class="mono">Thread Monitor: Idle</p>
+        </div>
+        <div class="score-display">
+          <div class="big-score"><span id="score-runs">142</span>/<span id="score-wickets">3</span></div>
+          <div class="meta-score">Overs: <strong id="score-overs">16.0</strong> • CRR: <strong id="score-crr">8.88</strong></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Multi-Threaded Simulation (TLO 5.1)</h3>
+          <p class="muted">Spawns <code>MatchSimulatorThread-1</code>, <code>MatchSimulatorThread-2</code> &amp; <code>CommentaryThread-1</code> using <code>synchronized</code>, <code>wait()</code>, <code>notifyAll()</code>, and <code>join()</code>.</p>
+          <button id="btn-start-sim" class="btn primary">▶ Start Java Thread Simulation</button>
+
+          <hr />
+          <h3>Pipe-Delimited Event Parser (TLO 5.2)</h3>
+          <p class="muted">Sample input format: <code>EVENT|PLAYER|OVER</code></p>
+          <div class="input-row">
+            <input type="text" id="raw-event-input" value="SIX|VIRAT_K|OVER_18" />
+            <button id="btn-send-event" class="btn accent">Parse &amp; Push</button>
+          </div>
+          <div id="event-feedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+          <h3>Live Commentary Feed</h3>
+          <ul id="commentary-list" class="commentary-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SQUAD & MVP -->
+    <section id="tab-squad" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Add Player to Squad (TLO 3.1, 3.2, 4.2)</h3>
+          <p class="muted">Hierarchy: <code>Participant (abstract) → Player → AllRounder → CaptainAllRounder</code> &amp; custom exceptions with <code>try-catch-finally</code>.</p>
+          <div class="budget-bar">
+            <span>Squad: <strong id="squad-count">0/5</strong></span>
+            <span>Budget: <strong id="squad-budget">0.0 / 50.0 L</strong></span>
+          </div>
+          <form id="squad-form" class="form-grid">
+            <input type="text" id="p-name" placeholder="Player Name (e.g., Rohit S)" required />
+            <select id="p-class">
+              <option value="Player">Player (extends Participant)</option>
+              <option value="AllRounder">AllRounder (1.15x MVP)</option>
+              <option value="CaptainAllRounder">CaptainAllRounder (+25 IGL Bonus)</option>
+            </select>
+            <select id="p-role">
+              <option value="BATSMAN">PlayerRole.BATSMAN</option>
+              <option value="BOWLER">PlayerRole.BOWLER</option>
+              <option value="ALL_ROUNDER">PlayerRole.ALL_ROUNDER</option>
+              <option value="IGL">PlayerRole.IGL</option>
+            </select>
+            <input type="number" id="p-runs" placeholder="Runs" value="45" min="0" />
+            <input type="number" id="p-wickets" placeholder="Wickets" value="1" min="0" />
+            <input type="number" id="p-price" placeholder="Price (Lakhs)" value="10.0" step="0.5" min="0.5" />
+            <button type="submit" class="btn primary full-span">+ Add Player</button>
+          </form>
+          <div id="squad-alert" class="feedback"></div>
+        </div>
+
+        <div class="card">
+          <h3>Rankable MVP Leaderboard</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Player</th>
+                  <th>Class</th>
+                  <th>Role</th>
+                  <th>R / W</th>
+                  <th>Price</th>
+                  <th>MVP</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="squad-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 2D ARRAY & RECURSION -->
+    <section id="tab-matrix" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>2D Array: <code>Scores[team][round]</code> (TLO 1.2, 2.1)</h3>
+          <p class="muted">Edit any round score to update the Java <code>int[][] scores</code> matrix.</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th>Round 1</th>
+                <th>Round 2</th>
+                <th>Round 3</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+          <button id="btn-run-knockout" class="btn accent" style="margin-top:14px;">⚡ Run Recursive Knockout Rounds</button>
+        </div>
+
+        <div class="card">
+          <h3>Recursive Knockout Bracket &amp; Call Stack (TLO 2.2)</h3>
+          <div id="champion-banner" class="champion-box">Click "Run Recursive Knockout Rounds" to compute champion</div>
+          <div id="bracket-matches" class="bracket-list"></div>
+          <h4 style="margin-top:16px;">Recursion Call Stack Trace</h4>
+          <pre id="recursion-stack" class="code-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARCHITECTURE & WORK SPLIT -->
+    <section id="tab-architecture" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Java Package Structure (<code>com.arena</code> — TLO 4.1)</h3>
+          <pre class="code-box">com.arena
+├── Main.java                      (Switch Menu + try-catch-finally + Server)
+├── player/
+│   ├── PlayerRole.java            (Enum: BATSMAN, BOWLER, ALL_ROUNDER, IGL)
+│   ├── Participant.java           (Abstract Base Class -> Level 1)
+│   ├── Player.java                (Level 2 -> extends Participant)
+│   ├── AllRounder.java            (Level 3 -> extends Player)
+│   ├── CaptainAllRounder.java     (Level 4 -> extends AllRounder)
+│   └── SquadManager.java          (Wrappers + Add/Remove + Exceptions)
+├── match/
+│   ├── MatchEvent.java            (Event DTO)
+│   ├── EventParser.java           (Parses "SIX|VIRAT_K|OVER_18")
+│   ├── LiveScoreboard.java        (synchronized, wait(), notifyAll())
+│   ├── MatchSimulatorThread.java  (Producer Threads)
+│   └── CommentaryThread.java      (Single Consumer Thread)
+├── stats/
+│   ├── Rankable.java              (Interface: default, static, private)
+│   └── TournamentMatrix.java      (int[][] scores, Inner Class, Recursion)
+├── exception/
+│   ├── SquadFullException.java
+│   └── BudgetExceededException.java
+└── server/
+    └── ArenaServer.java           (Java HTTP REST API + Static Frontend)</pre>
+        </div>
+
+        <div class="card">
+          <h3>Work Split — SMVITM, Bantakal (All 10 TLOs Covered)</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Responsibility &amp; TLOs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Member 1</strong></td><td>Arrays (<code>Scores[team][round]</code>), overloaded constructors, recursion, inner class &amp; switch menu (TLO 1.1, 1.2, 2.1, 2.2)</td></tr>
+              <tr><td><strong>Member 2</strong></td><td>Abstract <code>Participant → Player → AllRounder → CaptainAllRounder</code>, <code>Rankable</code> (default/static/private) &amp; packages (TLO 3.1, 3.2, 4.1)</td></tr>
+              <tr><td><strong>Member 3</strong></td><td>Custom exceptions (<code>SquadFullException</code>, <code>BudgetExceededException</code>), <code>try-catch-finally</code>, <code>throw/throws</code> (TLO 4.2)</td></tr>
+              <tr><td><strong>Member 4</strong></td><td>Threads (<code>MatchSimulatorThreads</code>, <code>CommentaryThread</code>), synchronization, <code>wait()/notifyAll()</code> &amp; <code>join()</code> (TLO 5.1)</td></tr>
+              <tr><td><strong>Member 5</strong></td><td><code>PlayerRole</code> Enum (<code>values()</code>, <code>valueOf()</code>), Wrappers, String parsing &amp; 7 JUnit 5 tests (TLO 5.2)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

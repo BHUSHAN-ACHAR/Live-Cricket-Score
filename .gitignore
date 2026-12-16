@@ -1,0 +1,11 @@
+# Java compiled files
+*.class
+
+# Maven generated files
+/backend/target/
+
+# Node dependencies
+node_modules/
+
+# Environment secrets
+.env
